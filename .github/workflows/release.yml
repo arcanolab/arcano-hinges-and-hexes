@@ -1,7 +1,9 @@
-# Publica uma release quando você cria uma tag vX.Y.Z:
-#   git tag v1.0.1 && git push --tags
+# Publica o zip e o module.json quando você cria uma release (tag vX.Y.Z)
+# no GitHub — pela página Releases → Draft a new release, ou com git push --tags.
 name: Release
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
 permissions:
@@ -24,6 +26,7 @@ jobs:
         run: zip -r hinges-and-hexes.zip module.json scripts styles lang icons sounds assets LICENSE README.md CHANGELOG.md
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
           files: |
             module.json
             hinges-and-hexes.zip
