@@ -1,0 +1,184 @@
+{
+  "ARCANODOORS": {
+    "Title": "Hinges & Hexes · Tipo de abertura",
+    "Type": {
+      "label": "Tipo",
+      "wood": "Porta de madeira",
+      "iron": "Porta reforçada de ferro",
+      "window": "Janela",
+      "portcullis": "Portão de grade",
+      "trapdoor": "Alçapão",
+      "secret-stone": "Passagem secreta de pedra",
+      "double": "Porta dupla",
+      "sliding": "Porta de correr / shoji",
+      "curtain": "Cortina",
+      "magic-barrier": "Barreira mágica",
+      "cell": "Cela de prisão",
+      "wall-gate": "Portão de muralha",
+      "saloon": "Porta de taverna (vaivém)",
+      "round": "Porta redonda",
+      "crypt": "Laje de cripta",
+      "drawbridge": "Ponte levadiça",
+      "vault": "Porta de cofre",
+      "scifi": "Porta sci-fi",
+      "portal": "Portal mágico",
+      "cave": "Entrada de caverna",
+      "sewer-grate": "Grade de esgoto",
+      "tree": "Porta de árvore",
+      "tent": "Aba de tenda",
+      "bookshelf": "Estante giratória",
+      "ship-hatch": "Escotilha de navio",
+      "garden-gate": "Portão de jardim"
+    },
+    "Default": "Padrão do mundo",
+    "CoreIcons": "Ícones padrão do Foundry",
+    "TypeHint": "Escolher um tipo também define o som da porta logo abaixo. Porta trancada continua com o cadeado padrão do Foundry.",
+    "ApplySelected": "Aplicar tipo e botão de espiar às outras portas selecionadas",
+    "NoneSelected": "Selecione outras portas no mapa primeiro.",
+    "Applied": "Aplicado em {n} porta(s).",
+    "Settings": {
+      "defaultType": {
+        "name": "Tipo de porta padrão",
+        "hint": "Ícone e som usados pelas portas que não têm um tipo próprio."
+      },
+      "lockedSoundForAll": {
+        "name": "Todos ouvem portas trancadas",
+        "hint": "Quando alguém tenta abrir uma porta trancada ou bloqueada, todos os jogadores ouvem, não só quem clicou."
+      },
+      "useAnimations": {
+        "name": "Animações das armadilhas",
+        "hint": "Mostra animações de explosão, raio e dardo quando o Sequencer e o JB2A estão ativos."
+      },
+      "revealSecretOnOpen": {
+        "name": "Revelar portas secretas ao abrir",
+        "hint": "Quando uma porta secreta é aberta ela vira porta normal e o ícone aparece para os jogadores. Mestre: Ctrl + clique direito na porta alterna entre secreta e normal."
+      },
+      "language": {
+        "name": "Idioma do módulo",
+        "hint": "Idioma das janelas, mensagens e configurações deste módulo. \"Seguir o Foundry\" usa o mesmo idioma do Foundry. Recarrega a página."
+      },
+      "interactionReach": {
+        "name": "Alcance das portas para jogadores",
+        "hint": "Quão perto o token do jogador precisa estar para abrir, fechar ou espiar uma porta (na unidade da cena; 5 = adjacente). 0 = sem limite. O mestre sempre alcança. Cada porta pode ter o seu."
+      }
+    },
+    "Sound": {
+      "wood": "Arcano Lab: Madeira",
+      "wood-creaky": "Arcano Lab: Madeira rangendo",
+      "wood-heavy": "Arcano Lab: Madeira pesada",
+      "metal": "Arcano Lab: Metal",
+      "bars": "Arcano Lab: Grades e correntes",
+      "stone": "Arcano Lab: Pedra",
+      "cloth": "Arcano Lab: Tecido",
+      "slide": "Arcano Lab: De correr",
+      "window": "Arcano Lab: Janela",
+      "hatch": "Arcano Lab: Escotilha",
+      "vault": "Arcano Lab: Cofre"
+    },
+    "Peek": {
+      "label": "Botão de espiar",
+      "dc": "Percepção para ver através",
+      "for": "por",
+      "seconds": "segundos",
+      "hint": "Um olho pequeno aparece ao lado da porta. Ao clicar, rola Percepção; se passar, aquele jogador enxerga através da porta por alguns segundos, sem abri-la. Mestre: Shift + clique direito na porta liga e desliga o botão."
+    },
+    "PeekFlavor": "{name} espia pela porta",
+    "PeekNoCharacter": "Defina um personagem para o seu usuário ou selecione o seu token.",
+    "PeekNoTokenGM": "Selecione um ou mais tokens para rolar Percepção.",
+    "Trap": {
+      "armed": "Porta com armadilha",
+      "effect": "Efeito",
+      "damage": "Dano",
+      "radius": "Raio da área",
+      "save": "Teste de resistência",
+      "attack": "Bônus de ataque",
+      "once": "Desarmar depois de disparar",
+      "gmTriggers": "Também dispara quando o mestre abre",
+      "hint": "Dispara sozinha quando um jogador abre a porta: rola o dano, os testes de resistência (metade se passar) ou o ataque do dardo, e aplica o dano.",
+      "condition": "Condição se falhar",
+      "noCondition": "Nenhuma",
+      "speed": "Velocidade da animação",
+      "lock": "Ao disparar"
+    },
+    "TrapEffect": {
+      "explosion": "Explosão",
+      "lightning": "Raio",
+      "dart": "Dardo",
+      "poison": "Gás venenoso",
+      "frost": "Explosão de gelo",
+      "thunder": "Estrondo de trovão",
+      "rocks": "Desabamento de pedras",
+      "blade": "Lâmina oscilante",
+      "net": "Rede",
+      "sleep": "Gás do sono",
+      "alarm": "Alarme"
+    },
+    "TrapTitle": {
+      "explosion": "Armadilha! A porta explode — {dmg} de {type}, raio de {radius} pés",
+      "lightning": "Armadilha! Um raio sai da porta — {dmg} de {type}, raio de {radius} pés",
+      "dart": "Armadilha! Um dardo dispara da porta — {dmg} de {type}",
+      "poison": "Armadilha! Gás venenoso escapa — {dmg} de {type}, raio de {radius} pés",
+      "frost": "Armadilha! Uma explosão de gelo — {dmg} de {type}, raio de {radius} pés",
+      "thunder": "Armadilha! Um estrondo de trovão — {dmg} de {type}, raio de {radius} pés",
+      "rocks": "Armadilha! Pedras desabam do teto — {dmg} de {type}, raio de {radius} pés",
+      "blade": "Armadilha! Uma lâmina sai da porta — {dmg} de {type}",
+      "net": "Armadilha! Uma rede cai do teto — raio de {radius} pés",
+      "sleep": "Armadilha! Gás do sono toma a área — raio de {radius} pés",
+      "alarm": "Alarme! Uma porta foi aberta"
+    },
+    "TrapSpeaker": "Armadilha da porta",
+    "SaveFail": "{name} falhou no teste: {dmg} de {type}",
+    "SaveHalf": "{name} passou no teste: {dmg} de {type} (metade)",
+    "DartAttack": "Ataque da armadilha contra {name} (CA {ac})",
+    "DartHit": "A armadilha acerta {name}: {dmg} de {type}",
+    "DartMiss": "A armadilha erra {name}",
+    "NoTargets": "Ninguém estava na área.",
+    "DamageType": {
+      "fire": "fogo",
+      "lightning": "elétrico",
+      "piercing": "perfurante",
+      "poison": "veneno",
+      "acid": "ácido",
+      "cold": "frio",
+      "force": "energia",
+      "thunder": "trovão",
+      "bludgeoning": "concussão",
+      "slashing": "cortante"
+    },
+    "PeekOn": "Botão de espiar ativado nesta porta.",
+    "PeekOff": "Botão de espiar removido desta porta.",
+    "PeekSuccess": "Você enxerga através da porta por {s} segundos.",
+    "PeekFail": "Você não consegue distinguir nada através da porta.",
+    "SaveOk": "{name} passou no teste",
+    "SaveFailNoDmg": "{name} falhou no teste",
+    "AlarmBy": "O alarme disparou — porta aberta por {name}.",
+    "Lock": {
+      "none": "Não travar",
+      "timed": "Travar tokens por",
+      "pause": "Pausar o jogo (mestre libera)"
+    },
+    "Locked": "Uma armadilha disparou — movimento travado por {s}s.",
+    "SecretOn": "A porta agora é secreta (escondida dos jogadores).",
+    "SecretOff": "A porta agora é normal (visível para os jogadores).",
+    "Language": {
+      "auto": "Seguir o Foundry"
+    },
+    "Signature": {
+      "tagline": "Módulos novos para Foundry todo mês.",
+      "cta": "Apoie no Patreon",
+      "by": "por Arcano Lab"
+    },
+    "Broken": {
+      "done": "A porta foi quebrada: fica aberta de vez. Shift + clique de novo para consertar.",
+      "repaired": "Porta consertada: dá para fechar de novo.",
+      "cantClose": "Esta porta está quebrada e não fecha mais."
+    },
+    "Shortcuts": "Atalhos do mestre na porta: Shift + clique quebra ou conserta · Shift + clique direito liga/desliga o Espiar · Ctrl + clique direito alterna secreta/normal.",
+    "Reach": {
+      "label": "Alcance para jogadores",
+      "hint": "Vazio = usa a configuração do módulo. 0 = sem limite nesta porta.",
+      "tooFar": "Você está longe demais desta porta — chegue a {n} {u}.",
+      "noToken": "Você precisa de um token na cena para usar esta porta."
+    }
+  }
+}

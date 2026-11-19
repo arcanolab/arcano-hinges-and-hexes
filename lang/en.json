@@ -1,0 +1,184 @@
+{
+  "ARCANODOORS": {
+    "Title": "Hinges & Hexes · Door type",
+    "Type": {
+      "label": "Type",
+      "wood": "Wooden door",
+      "iron": "Reinforced iron door",
+      "window": "Window",
+      "portcullis": "Portcullis",
+      "trapdoor": "Trapdoor",
+      "secret-stone": "Secret stone passage",
+      "double": "Double door",
+      "sliding": "Sliding door / shoji",
+      "curtain": "Curtain",
+      "magic-barrier": "Magic barrier",
+      "cell": "Prison cell",
+      "wall-gate": "Wall gate",
+      "saloon": "Tavern swing doors",
+      "round": "Round door",
+      "crypt": "Crypt slab",
+      "drawbridge": "Drawbridge",
+      "vault": "Vault door",
+      "scifi": "Sci-fi door",
+      "portal": "Magic portal",
+      "cave": "Cave entrance",
+      "sewer-grate": "Sewer grate",
+      "tree": "Tree door",
+      "tent": "Tent flap",
+      "bookshelf": "Rotating bookshelf",
+      "ship-hatch": "Ship hatch",
+      "garden-gate": "Garden gate"
+    },
+    "Default": "World default",
+    "CoreIcons": "Foundry default icons",
+    "TypeHint": "Picking a type also sets its door sound below. Locked doors keep Foundry's standard padlock icon.",
+    "ApplySelected": "Apply type and peek button to the other selected doors",
+    "NoneSelected": "Select other door walls on the canvas first.",
+    "Applied": "Applied to {n} door(s).",
+    "Settings": {
+      "defaultType": {
+        "name": "Default door type",
+        "hint": "Icon and sound used by doors that have no type of their own."
+      },
+      "lockedSoundForAll": {
+        "name": "Everyone hears locked doors",
+        "hint": "When someone tries a locked or blocked door, every player hears it, not only the one who clicked."
+      },
+      "useAnimations": {
+        "name": "Trap animations",
+        "hint": "Plays explosion, lightning and dart animations when Sequencer and JB2A are active."
+      },
+      "revealSecretOnOpen": {
+        "name": "Reveal secret doors when opened",
+        "hint": "When a secret door is opened it becomes a normal door, so players can see its icon. GM: Ctrl + right-click a door to toggle secret/normal."
+      },
+      "language": {
+        "name": "Module language",
+        "hint": "Language used by this module's windows, messages and settings. \"Follow Foundry\" uses the same language as Foundry. Reloads the page."
+      },
+      "interactionReach": {
+        "name": "Door reach for players",
+        "hint": "How close a player's token must be to open, close or peek through a door (in the scene's units; 5 = adjacent). 0 = no limit. The GM always reaches. Each door can override this."
+      }
+    },
+    "Sound": {
+      "wood": "Arcano Lab: Wood",
+      "wood-creaky": "Arcano Lab: Creaky wood",
+      "wood-heavy": "Arcano Lab: Heavy wood",
+      "metal": "Arcano Lab: Metal",
+      "bars": "Arcano Lab: Bars and chains",
+      "stone": "Arcano Lab: Stone",
+      "cloth": "Arcano Lab: Cloth",
+      "slide": "Arcano Lab: Sliding",
+      "window": "Arcano Lab: Window",
+      "hatch": "Arcano Lab: Hatch",
+      "vault": "Arcano Lab: Vault"
+    },
+    "Peek": {
+      "label": "Peek button",
+      "dc": "Perception to see through",
+      "for": "for",
+      "seconds": "seconds",
+      "hint": "A small eye appears next to the door. Clicking it rolls Perception; on a success, that player sees through the door for a few seconds without opening it. GM: Shift + right-click on the door toggles the button."
+    },
+    "PeekFlavor": "{name} peeks through the door",
+    "PeekNoCharacter": "Assign a character to your user or select your token first.",
+    "PeekNoTokenGM": "Select one or more tokens to roll Perception.",
+    "Trap": {
+      "armed": "Trapped door",
+      "effect": "Effect",
+      "damage": "Damage",
+      "radius": "Area radius",
+      "save": "Saving throw",
+      "attack": "Attack bonus",
+      "once": "Disarm after triggering",
+      "gmTriggers": "Also triggers when the GM opens it",
+      "hint": "Triggers automatically when a player opens the door: rolls damage, rolls saves (half on success) or the dart attack, and applies the damage.",
+      "condition": "Condition on failure",
+      "noCondition": "None",
+      "speed": "Animation speed",
+      "lock": "When it fires"
+    },
+    "TrapEffect": {
+      "explosion": "Explosion",
+      "lightning": "Lightning",
+      "dart": "Dart",
+      "poison": "Poison gas",
+      "frost": "Frost burst",
+      "thunder": "Thunder blast",
+      "rocks": "Falling rocks",
+      "blade": "Swinging blade",
+      "net": "Net",
+      "sleep": "Sleeping gas",
+      "alarm": "Alarm"
+    },
+    "TrapTitle": {
+      "explosion": "Trap! The door explodes — {dmg} {type}, {radius} ft radius",
+      "lightning": "Trap! Lightning bursts from the door — {dmg} {type}, {radius} ft radius",
+      "dart": "Trap! A dart shoots from the door — {dmg} {type}",
+      "poison": "Trap! Poison gas pours out — {dmg} {type}, {radius} ft radius",
+      "frost": "Trap! A burst of frost — {dmg} {type}, {radius} ft radius",
+      "thunder": "Trap! A thunderous blast — {dmg} {type}, {radius} ft radius",
+      "rocks": "Trap! Rocks fall from the ceiling — {dmg} {type}, {radius} ft radius",
+      "blade": "Trap! A blade swings from the door — {dmg} {type}",
+      "net": "Trap! A net drops from above — {radius} ft radius",
+      "sleep": "Trap! Sleeping gas fills the area — {radius} ft radius",
+      "alarm": "Alarm! A door was opened"
+    },
+    "TrapSpeaker": "Door trap",
+    "SaveFail": "{name} failed the save: {dmg} {type}",
+    "SaveHalf": "{name} saved: {dmg} {type} (half)",
+    "DartAttack": "Trap attack vs {name} (AC {ac})",
+    "DartHit": "The trap hits {name}: {dmg} {type}",
+    "DartMiss": "The trap misses {name}",
+    "NoTargets": "Nobody was in the area.",
+    "DamageType": {
+      "fire": "fire",
+      "lightning": "lightning",
+      "piercing": "piercing",
+      "poison": "poison",
+      "acid": "acid",
+      "cold": "cold",
+      "force": "force",
+      "thunder": "thunder",
+      "bludgeoning": "bludgeoning",
+      "slashing": "slashing"
+    },
+    "PeekOn": "Peek button enabled on this door.",
+    "PeekOff": "Peek button removed from this door.",
+    "PeekSuccess": "You can see through the door for {s} seconds.",
+    "PeekFail": "You can't make out anything through the door.",
+    "SaveOk": "{name} saved",
+    "SaveFailNoDmg": "{name} failed the save",
+    "AlarmBy": "The alarm went off — door opened by {name}.",
+    "Lock": {
+      "none": "Don't lock",
+      "timed": "Lock tokens for",
+      "pause": "Pause the game (GM resumes)"
+    },
+    "Locked": "A trap went off — movement is locked for {s}s.",
+    "SecretOn": "Door is now secret (hidden from players).",
+    "SecretOff": "Door is now a normal door (visible to players).",
+    "Language": {
+      "auto": "Follow Foundry"
+    },
+    "Signature": {
+      "tagline": "New Foundry modules every month.",
+      "cta": "Support on Patreon",
+      "by": "by Arcano Lab"
+    },
+    "Broken": {
+      "done": "The door was broken: it stays open for good. Shift + click again to repair it.",
+      "repaired": "Door repaired: it can be closed again.",
+      "cantClose": "This door is broken and can't be closed."
+    },
+    "Shortcuts": "GM shortcuts on the door: Shift + click breaks or repairs it · Shift + right-click turns Peek on/off · Ctrl + right-click switches secret/normal.",
+    "Reach": {
+      "label": "Reach for players",
+      "hint": "Empty = use the module setting. 0 = no limit for this door.",
+      "tooFar": "You're too far from this door — get within {n} {u}.",
+      "noToken": "You need a token on the scene to use this door."
+    }
+  }
+}
