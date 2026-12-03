@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-03
+- Fixed: the door type icons were hidden in browsers with an ad blocker, because their CSS classes started with `ad-`. All classes now use the `hnh-` prefix.
+- The dropdown added in 1.0.1 was removed; the icon grid is back as the only type picker.
+
 ## 1.0.1 — 2026-12-03
 - The door type picker now also has a dropdown list, kept in sync with the icon grid, so the type can always be chosen even if a server hides the icon grid.
 - The icon grid carries its own layout styles so other modules or Foundry updates cannot collapse it.

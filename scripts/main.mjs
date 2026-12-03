@@ -113,8 +113,8 @@ const BRAND_LOGO = `modules/${MOD}/assets/arcanolab.svg`;
 
 /** Assinatura Arcano Lab com link do Patreon (janela da porta e configurações do módulo) */
 const signatureHTML = () => `
-  <footer class="ad-signature">
-    <div class="ad-sig-brand">
+  <footer class="hnh-signature">
+    <div class="hnh-sig-brand">
       <img src="${BRAND_LOGO}" alt="Arcano Lab">
       <div>
         <strong>Hinges &amp; Hexes</strong>
@@ -122,7 +122,7 @@ const signatureHTML = () => `
         <em>${L("Signature.tagline")}</em>
       </div>
     </div>
-    <a class="ad-sig-patreon" href="${PATREON_URL}" target="_blank" rel="noopener">
+    <a class="hnh-sig-patreon" href="${PATREON_URL}" target="_blank" rel="noopener">
       <i class="fa-brands fa-patreon"></i> ${L("Signature.cta")}
     </a>
   </footer>`;
@@ -132,9 +132,9 @@ function injectSettingsSignature(app, element) {
   const input = root?.querySelector(`[name="${MOD}.language"]`);
   if ( !input ) return;
   const container = input.closest(".tab[data-tab]") ?? input.closest("section") ?? input.closest(".form-group")?.parentElement;
-  if ( !container || container.querySelector(".ad-signature") ) return;
+  if ( !container || container.querySelector(".hnh-signature") ) return;
   const wrap = document.createElement("div");
-  wrap.className = "arcano-doors ad-settings-sig";
+  wrap.className = "arcano-doors hnh-settings-sig";
   wrap.innerHTML = signatureHTML();
   container.append(wrap);
 }
@@ -782,10 +782,10 @@ function injectWallConfig(app, element) {
   const P = `flags.${MOD}`;
 
   const tiles = [
-    `<button type="button" class="ad-tile ${currentType ? "" : "active"}" data-type="" data-tooltip="${L("Default")}">
-       <span class="ad-none"><i class="fa-solid fa-ban"></i></span></button>`,
+    `<button type="button" class="hnh-tile ${currentType ? "" : "active"}" data-type="" data-tooltip="${L("Default")}">
+       <span class="hnh-none"><i class="fa-solid fa-ban"></i></span></button>`,
     ...Object.keys(TYPES).map(t => `
-      <button type="button" class="ad-tile ${t === currentType ? "active" : ""}" data-type="${t}" data-tooltip="${L(`Type.${t}`)}">
+      <button type="button" class="hnh-tile ${t === currentType ? "active" : ""}" data-type="${t}" data-tooltip="${L(`Type.${t}`)}">
         <img src="${typeIcon(t, "closed")}" alt=""></button>`)
   ].join("");
 
@@ -797,12 +797,8 @@ function injectWallConfig(app, element) {
     <legend>${L("Title")}</legend>
     <input type="hidden" name="${P}.type" value="${currentType}">
     <div class="form-group stacked">
-      <label>${L("Type.label")} <span class="ad-current">${currentType ? L(`Type.${currentType}`) : ""}</span></label>
-      <div class="ad-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:4px 0;min-height:44px;visibility:visible;">${tiles}</div>
-      <select class="ad-type-select" aria-label="${L("Type.label")}">
-        <option value="" ${currentType ? "" : "selected"}>${L("Default")}</option>
-        ${Object.keys(TYPES).map(t => `<option value="${t}" ${t === currentType ? "selected" : ""}>${L(`Type.${t}`)}</option>`).join("")}
-      </select>
+      <label>${L("Type.label")} <span class="hnh-current">${currentType ? L(`Type.${currentType}`) : ""}</span></label>
+      <div class="hnh-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:4px 0;min-height:44px;visibility:visible;">${tiles}</div>
       <p class="hint">${L("TypeHint")}</p>
     </div>
 
@@ -819,7 +815,7 @@ function injectWallConfig(app, element) {
       <label><i class="fa-solid fa-eye"></i> ${L("Peek.label")}</label>
       <input type="checkbox" name="${P}.peek" ${hasPeek(doc) ? "checked" : ""}>
     </div>
-    <div class="form-group ad-peek-body">
+    <div class="form-group hnh-peek-body">
       <label>${L("Peek.dc")}</label>
       <div class="form-fields">
         <span>CD</span><input type="number" min="1" name="${P}.peekCfg.dc" value="${peekCfg.dc}">
@@ -829,40 +825,40 @@ function injectWallConfig(app, element) {
       <p class="hint">${L("Peek.hint")}</p>
     </div>
 
-    <div class="ad-trap">
+    <div class="hnh-trap">
       <div class="form-group">
         <label><i class="fa-solid fa-burst"></i> ${L("Trap.armed")}</label>
         <input type="checkbox" name="${P}.trap.armed" ${trap.armed ? "checked" : ""}>
       </div>
-      <div class="ad-trap-body">
+      <div class="hnh-trap-body">
         <div class="form-group">
           <label>${L("Trap.effect")}</label>
           <select name="${P}.trap.effect">${opts(effects, trap.effect)}</select>
         </div>
-        <div class="form-group ad-dmg">
+        <div class="form-group hnh-dmg">
           <label>${L("Trap.damage")}</label>
           <div class="form-fields">
             <input type="text" name="${P}.trap.damage" value="${trap.damage}" placeholder="4d6">
             <select name="${P}.trap.type">${opts(damageTypeChoices(), trap.type)}</select>
           </div>
         </div>
-        <div class="form-group ad-area">
+        <div class="form-group hnh-area">
           <label>${L("Trap.radius")}</label>
           <div class="form-fields"><input type="number" min="0" step="5" name="${P}.trap.radius" value="${trap.radius}">
             <span class="units">${canvas.scene?.grid.units || "ft"}</span></div>
         </div>
-        <div class="form-group ad-area">
+        <div class="form-group hnh-area">
           <label>${L("Trap.save")}</label>
           <div class="form-fields">
             <select name="${P}.trap.save">${opts(abilityChoices(), trap.save)}</select>
             <span>CD</span><input type="number" min="1" name="${P}.trap.dc" value="${trap.dc}">
           </div>
         </div>
-        <div class="form-group ad-dart">
+        <div class="form-group hnh-dart">
           <label>${L("Trap.attack")}</label>
           <div class="form-fields"><span>+</span><input type="number" name="${P}.trap.attack" value="${trap.attack}"></div>
         </div>
-        <div class="form-group ad-cond">
+        <div class="form-group hnh-cond">
           <label>${L("Trap.condition")}</label>
           <select name="${P}.trap.condition">${opts(conditionChoices(), trap.condition)}</select>
         </div>
@@ -874,19 +870,19 @@ function injectWallConfig(app, element) {
           <label>${L("Trap.gmTriggers")}</label>
           <input type="checkbox" name="${P}.trap.gmTriggers" ${trap.gmTriggers ? "checked" : ""}>
         </div>
-        <div class="form-group ad-dmg">
+        <div class="form-group hnh-dmg">
           <label>${L("Trap.speed")}</label>
           <div class="form-fields">
             <input type="range" min="0.25" max="3" step="0.25" name="${P}.trap.speed" value="${trap.speed}">
-            <span class="range-value ad-speed-val">${trap.speed}×</span>
+            <span class="range-value hnh-speed-val">${trap.speed}×</span>
           </div>
         </div>
         <div class="form-group">
           <label>${L("Trap.lock")}</label>
           <div class="form-fields">
             <select name="${P}.trap.lock">${opts(Object.fromEntries(Object.entries(LOCK_MODES).map(([k, v]) => [k, L(v)])), trap.lock)}</select>
-            <input type="number" min="1" step="1" class="ad-lock-s" name="${P}.trap.lockSeconds" value="${trap.lockSeconds}">
-            <span class="units ad-lock-s">s</span>
+            <input type="number" min="1" step="1" class="hnh-lock-s" name="${P}.trap.lockSeconds" value="${trap.lockSeconds}">
+            <span class="units hnh-lock-s">s</span>
           </div>
         </div>
         <p class="hint">${L("Trap.hint")}</p>
@@ -894,9 +890,9 @@ function injectWallConfig(app, element) {
     </div>
 
     <div class="form-group">
-      <button type="button" class="ad-apply"><i class="fa-solid fa-layer-group"></i> ${L("ApplySelected")}</button>
+      <button type="button" class="hnh-apply"><i class="fa-solid fa-layer-group"></i> ${L("ApplySelected")}</button>
     </div>
-    <p class="hint ad-shortcuts"><i class="fa-solid fa-keyboard"></i> ${L("Shortcuts")}</p>
+    <p class="hint hnh-shortcuts"><i class="fa-solid fa-keyboard"></i> ${L("Shortcuts")}</p>
 
     ${signatureHTML()}`;
   anchor.before(fieldset);
@@ -906,35 +902,32 @@ function injectWallConfig(app, element) {
   const soundSelect = form.querySelector('[name="doorSound"]');
 
   // Tipo de porta
-  // Grade de ícones e lista suspensa ficam sempre sincronizadas (a lista é a garantia caso a grade não apareça).
-  const typeSelect = $(".ad-type-select");
+  // Os nomes de classe NÃO podem começar com "ad-": bloqueadores de anúncio escondem esses elementos.
   const setType = type => {
     hidden.value = type;
-    fieldset.querySelectorAll(".ad-tile").forEach(b => b.classList.toggle("active", b.dataset.type === type));
-    if ( typeSelect ) typeSelect.value = type;
-    $(".ad-current").textContent = type ? L(`Type.${type}`) : "";
+    fieldset.querySelectorAll(".hnh-tile").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+    $(".hnh-current").textContent = type ? L(`Type.${type}`) : "";
     if ( type && soundSelect && (TYPES[type] in CONFIG.Wall.doorSounds) ) {
       soundSelect.value = TYPES[type];
       soundSelect.dispatchEvent(new Event("change", {bubbles: true}));
     }
   };
-  fieldset.querySelectorAll(".ad-tile").forEach(btn => btn.addEventListener("click", ev => {
+  fieldset.querySelectorAll(".hnh-tile").forEach(btn => btn.addEventListener("click", ev => {
     ev.preventDefault();
     setType(btn.dataset.type);
   }));
-  typeSelect?.addEventListener("change", () => setType(typeSelect.value));
 
   // Armadilha: mostra só os campos do efeito escolhido e preenche os valores iniciais ao trocar
   const armed = $(`[name="${P}.trap.armed"]`);
   const effectSel = $(`[name="${P}.trap.effect"]`);
   const peekBox = $(`[name="${P}.peek"]`);
   const syncTrap = () => {
-    $(".ad-trap-body").hidden = !armed.checked;
-    $(".ad-peek-body").hidden = !peekBox.checked;
+    $(".hnh-trap-body").hidden = !armed.checked;
+    $(".hnh-peek-body").hidden = !peekBox.checked;
     const mode = TRAP_EFFECTS[effectSel.value].mode;
-    fieldset.querySelectorAll(".ad-area").forEach(el => { el.hidden = mode !== "area"; });
-    fieldset.querySelectorAll(".ad-dart").forEach(el => { el.hidden = mode !== "single"; });
-    fieldset.querySelectorAll(".ad-dmg, .ad-cond").forEach(el => { el.hidden = mode === "alarm"; });
+    fieldset.querySelectorAll(".hnh-area").forEach(el => { el.hidden = mode !== "area"; });
+    fieldset.querySelectorAll(".hnh-dart").forEach(el => { el.hidden = mode !== "single"; });
+    fieldset.querySelectorAll(".hnh-dmg, .hnh-cond").forEach(el => { el.hidden = mode === "alarm"; });
     app.setPosition?.();
   };
   effectSel.addEventListener("change", () => {
@@ -949,9 +942,9 @@ function injectWallConfig(app, element) {
     syncTrap();
   });
   const speed = $(`[name="${P}.trap.speed"]`);
-  speed.addEventListener("input", () => { $(".ad-speed-val").textContent = `${speed.value}×`; });
+  speed.addEventListener("input", () => { $(".hnh-speed-val").textContent = `${speed.value}×`; });
   const lockSel = $(`[name="${P}.trap.lock"]`);
-  const syncLock = () => fieldset.querySelectorAll(".ad-lock-s").forEach(el => { el.hidden = lockSel.value !== "timed"; });
+  const syncLock = () => fieldset.querySelectorAll(".hnh-lock-s").forEach(el => { el.hidden = lockSel.value !== "timed"; });
   lockSel.addEventListener("change", syncLock);
   syncLock();
   peekBox.addEventListener("change", syncTrap);
@@ -959,7 +952,7 @@ function injectWallConfig(app, element) {
   syncTrap();
 
   // Aplicar tipo e espiar às outras portas selecionadas
-  $(".ad-apply").addEventListener("click", async ev => {
+  $(".hnh-apply").addEventListener("click", async ev => {
     ev.preventDefault();
     const type = hidden.value || null;
     const peek = $(`[name="${P}.peek"]`).checked;

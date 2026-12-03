@@ -1,28 +1,28 @@
 /* Hinges & Hexes (Arcano Lab) — estilos da configuração da porta e da assinatura */
 .arcano-doors {
-  --ad-purple: #7b55d6;
-  --ad-gold: #d9b45a;
-  --ad-tile-bg: #1d1a24;
+  --hnh-purple: #7b55d6;
+  --hnh-gold: #d9b45a;
+  --hnh-tile-bg: #1d1a24;
 }
 
 .arcano-doors legend {
-  color: var(--ad-gold);
+  color: var(--hnh-gold);
 }
 
-.arcano-doors .ad-current {
+.arcano-doors .hnh-current {
   margin-left: 0.5em;
   font-weight: 400;
-  color: var(--ad-gold);
+  color: var(--hnh-gold);
 }
 
-.arcano-doors .ad-grid {
+.arcano-doors .hnh-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 6px;
   margin: 4px 0;
 }
 
-.arcano-doors .ad-tile {
+.arcano-doors .hnh-tile {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -30,52 +30,52 @@
   height: 44px;
   margin: 0;
   padding: 4px;
-  background: var(--ad-tile-bg);
+  background: var(--hnh-tile-bg);
   border: 2px solid transparent;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.arcano-doors .ad-tile img {
+.arcano-doors .hnh-tile img {
   width: 34px;
   height: 34px;
   border: none;
   object-fit: contain;
 }
 
-.arcano-doors .ad-tile .ad-none {
+.arcano-doors .hnh-tile .hnh-none {
   color: #bbb;
   font-size: 18px;
 }
 
-.arcano-doors .ad-tile:hover {
-  border-color: var(--ad-gold);
+.arcano-doors .hnh-tile:hover {
+  border-color: var(--hnh-gold);
 }
 
-.arcano-doors .ad-tile.active {
-  border-color: var(--ad-purple);
+.arcano-doors .hnh-tile.active {
+  border-color: var(--hnh-purple);
   box-shadow: 0 0 0 2px rgba(123, 85, 214, 0.35);
 }
 
-.arcano-doors .ad-apply {
+.arcano-doors .hnh-apply {
   width: 100%;
 }
 
-.arcano-doors .ad-trap {
+.arcano-doors .hnh-trap {
   margin: 6px 0;
   padding: 6px 8px;
   border: 1px solid rgba(184, 50, 42, 0.45);
   border-radius: 6px;
 }
-.arcano-doors .ad-trap-body .form-fields input[type="number"] {
+.arcano-doors .hnh-trap-body .form-fields input[type="number"] {
   max-width: 5em;
 }
-.arcano-doors .ad-trap-body .form-fields input[type="text"] {
+.arcano-doors .hnh-trap-body .form-fields input[type="text"] {
   max-width: 7em;
 }
 
 /* Assinatura Arcano Lab + link do Patreon */
-.arcano-doors .ad-signature {
+.arcano-doors .hnh-signature {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -86,54 +86,50 @@
   border-radius: 6px;
   background: linear-gradient(135deg, rgba(123, 85, 214, 0.18), rgba(21, 16, 33, 0.35));
 }
-.arcano-doors .ad-sig-brand {
+.arcano-doors .hnh-sig-brand {
   display: flex;
   align-items: center;
   gap: 8px;
   line-height: 1.15;
 }
-.arcano-doors .ad-sig-brand > img {
+.arcano-doors .hnh-sig-brand > img {
   width: 36px;
   height: 36px;
   flex: none;
   border: none;
 }
-.arcano-doors .ad-sig-brand strong {
+.arcano-doors .hnh-sig-brand strong {
   display: block;
-  color: var(--ad-gold);
+  color: var(--hnh-gold);
   letter-spacing: 0.04em;
 }
-.arcano-doors .ad-sig-brand span {
+.arcano-doors .hnh-sig-brand span {
   display: block;
   font-size: 11px;
   opacity: 0.85;
 }
-.arcano-doors .ad-sig-brand em {
+.arcano-doors .hnh-sig-brand em {
   display: block;
   font-size: 11px;
   opacity: 0.7;
 }
-.arcano-doors.ad-settings-sig {
+.arcano-doors.hnh-settings-sig {
   margin-top: 12px;
 }
-.arcano-doors .ad-sig-patreon {
+.arcano-doors .hnh-sig-patreon {
   flex: none;
   padding: 5px 10px;
   border-radius: 4px;
-  background: var(--ad-purple);
+  background: var(--hnh-purple);
   color: #fff;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
 }
-.arcano-doors .ad-sig-patreon:hover {
+.arcano-doors .hnh-sig-patreon:hover {
   background: #8f6ae6;
   color: #fff;
   text-shadow: none;
   box-shadow: 0 0 6px rgba(217, 180, 90, 0.6);
 }
 
-.arcano-doors .ad-type-select {
-  width: 100%;
-  margin: 4px 0 2px;
-}
