@@ -132,3 +132,8 @@
   text-shadow: none;
   box-shadow: 0 0 6px rgba(217, 180, 90, 0.6);
 }
+
+.arcano-doors .ad-type-select {
+  width: 100%;
+  margin: 4px 0 2px;
+}

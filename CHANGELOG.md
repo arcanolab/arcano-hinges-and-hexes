@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-03
+- The door type picker now also has a dropdown list, kept in sync with the icon grid, so the type can always be chosen even if a server hides the icon grid.
+- The icon grid carries its own layout styles so other modules or Foundry updates cannot collapse it.
+
 ## 1.0.0 — 2026-11-19
 First release of **Hinges & Hexes**.
 

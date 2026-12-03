@@ -798,7 +798,11 @@ function injectWallConfig(app, element) {
     <input type="hidden" name="${P}.type" value="${currentType}">
     <div class="form-group stacked">
       <label>${L("Type.label")} <span class="ad-current">${currentType ? L(`Type.${currentType}`) : ""}</span></label>
-      <div class="ad-grid">${tiles}</div>
+      <div class="ad-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:4px 0;min-height:44px;visibility:visible;">${tiles}</div>
+      <select class="ad-type-select" aria-label="${L("Type.label")}">
+        <option value="" ${currentType ? "" : "selected"}>${L("Default")}</option>
+        ${Object.keys(TYPES).map(t => `<option value="${t}" ${t === currentType ? "selected" : ""}>${L(`Type.${t}`)}</option>`).join("")}
+      </select>
       <p class="hint">${L("TypeHint")}</p>
     </div>
 
@@ -902,17 +906,23 @@ function injectWallConfig(app, element) {
   const soundSelect = form.querySelector('[name="doorSound"]');
 
   // Tipo de porta
-  fieldset.querySelectorAll(".ad-tile").forEach(btn => btn.addEventListener("click", ev => {
-    ev.preventDefault();
-    const type = btn.dataset.type;
+  // Grade de ícones e lista suspensa ficam sempre sincronizadas (a lista é a garantia caso a grade não apareça).
+  const typeSelect = $(".ad-type-select");
+  const setType = type => {
     hidden.value = type;
-    fieldset.querySelectorAll(".ad-tile").forEach(b => b.classList.toggle("active", b === btn));
+    fieldset.querySelectorAll(".ad-tile").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+    if ( typeSelect ) typeSelect.value = type;
     $(".ad-current").textContent = type ? L(`Type.${type}`) : "";
     if ( type && soundSelect && (TYPES[type] in CONFIG.Wall.doorSounds) ) {
       soundSelect.value = TYPES[type];
       soundSelect.dispatchEvent(new Event("change", {bubbles: true}));
     }
+  };
+  fieldset.querySelectorAll(".ad-tile").forEach(btn => btn.addEventListener("click", ev => {
+    ev.preventDefault();
+    setType(btn.dataset.type);
   }));
+  typeSelect?.addEventListener("change", () => setType(typeSelect.value));
 
   // Armadilha: mostra só os campos do efeito escolhido e preenche os valores iniciais ao trocar
   const armed = $(`[name="${P}.trap.armed"]`);
