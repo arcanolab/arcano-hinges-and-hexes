@@ -11,7 +11,9 @@
  *  CONFIG.Canvas.doorControlClass · CONFIG.controlIcons · CONFIG.Wall.doorSounds · renderWallConfig · updateWall
  */
 
-const MOD = "arcano-doors";
+const MOD = "arcano-hinges-hexes";
+/** ID das primeiras versões: as portas e as configurações antigas são copiadas para o ID atual */
+const OLD_ID = "arcano-doors";
 const ROOT = `modules/${MOD}`;
 const ICONS = `${ROOT}/icons`;
 const SFX = `${ROOT}/sounds`;
@@ -134,13 +136,13 @@ function injectSettingsSignature(app, element) {
   const container = input.closest(".tab[data-tab]") ?? input.closest("section") ?? input.closest(".form-group")?.parentElement;
   if ( !container || container.querySelector(".hnh-signature") ) return;
   const wrap = document.createElement("div");
-  wrap.className = "arcano-doors hnh-settings-sig";
+  wrap.className = "arcano-hinges-hexes hnh-settings-sig";
   wrap.innerHTML = signatureHTML();
   container.append(wrap);
 }
 
 /* Idioma do módulo: segue o Foundry ou é forçado (en / pt-BR) na configuração do módulo */
-const LANGS = {auto: "ARCANODOORS.Language.auto", en: "English", "pt-BR": "Português (Brasil)"};
+const LANGS = {auto: "ARCANOHINGESHEXES.Language.auto", en: "English", "pt-BR": "Português (Brasil)"};
 let LANG_DICT = null;
 const tr = key => {
   if ( LANG_DICT ) {
@@ -149,7 +151,7 @@ const tr = key => {
   }
   return game.i18n.localize(key);
 };
-const L = key => tr(`ARCANODOORS.${key}`);
+const L = key => tr(`ARCANOHINGESHEXES.${key}`);
 const F = (key, data = {}) => Object.entries(data).reduce((str, [k, v]) => str.replaceAll(`{${k}}`, v), L(key));
 
 async function loadModuleLanguage() {
@@ -521,7 +523,7 @@ function peekThrough(wall, seconds) {
 
 function registerSounds() {
   for ( const [set, counts] of Object.entries(SOUND_SETS) ) {
-    const entry = {label: `ARCANODOORS.Sound.${set}`};
+    const entry = {label: `ARCANOHINGESHEXES.Sound.${set}`};
     for ( const [action, n] of Object.entries(counts) ) {
       entry[action] = Array.from({length: n}, (_, i) => `${SFX}/doors/${set}/${action}-${i + 1}.ogg`);
     }
@@ -683,7 +685,7 @@ const ownLabel = (group, id, systemLabel) => {
   const key = `${group}.${id}`;
   const own = L(key);
   const ours = LANG_DICT || /^(en|pt)\b/.test(game.i18n.lang);
-  if ( (own !== `ARCANODOORS.${key}`) && (ours || !systemLabel) ) return own;
+  if ( (own !== `ARCANOHINGESHEXES.${key}`) && (ours || !systemLabel) ) return own;
   return systemLabel ? game.i18n.localize(systemLabel) : id;
 };
 const capital = str => str.charAt(0).toLocaleUpperCase() + str.slice(1);
@@ -817,7 +819,7 @@ function abilityChoices() {
 function injectWallConfig(app, element) {
   const html = element instanceof HTMLElement ? element : element[0];
   const form = app.form ?? html.querySelector("form") ?? html;
-  if ( !form || form.querySelector(".arcano-doors") ) return;
+  if ( !form || form.querySelector(".arcano-hinges-hexes") ) return;
   const doc = app.document;
   const anchor = form.querySelector('[name="doorSound"]')?.closest(".form-group");
   if ( !anchor ) return;
@@ -838,7 +840,7 @@ function injectWallConfig(app, element) {
   const effects = Object.fromEntries(Object.keys(TRAP_EFFECTS).map(e => [e, L(`TrapEffect.${e}`)]));
 
   const fieldset = document.createElement("fieldset");
-  fieldset.className = "arcano-doors";
+  fieldset.className = "arcano-hinges-hexes";
   fieldset.innerHTML = `
     <legend>${L("Title")}</legend>
     <input type="hidden" name="${P}.type" value="${currentType}">
@@ -1028,37 +1030,37 @@ function injectWallConfig(app, element) {
 
 Hooks.once("init", () => {
   game.settings.register(MOD, "language", {
-    name: "ARCANODOORS.Settings.language.name",
-    hint: "ARCANODOORS.Settings.language.hint",
+    name: "ARCANOHINGESHEXES.Settings.language.name",
+    hint: "ARCANOHINGESHEXES.Settings.language.hint",
     scope: "client", config: true, type: String, default: "auto",
     choices: LANGS, requiresReload: true
   });
   game.settings.register(MOD, "defaultType", {
-    name: "ARCANODOORS.Settings.defaultType.name",
-    hint: "ARCANODOORS.Settings.defaultType.hint",
+    name: "ARCANOHINGESHEXES.Settings.defaultType.name",
+    hint: "ARCANOHINGESHEXES.Settings.defaultType.hint",
     scope: "world", config: true, type: String, default: "core",
-    choices: {core: "ARCANODOORS.CoreIcons", ...Object.fromEntries(Object.keys(TYPES).map(t => [t, `ARCANODOORS.Type.${t}`]))},
+    choices: {core: "ARCANOHINGESHEXES.CoreIcons", ...Object.fromEntries(Object.keys(TYPES).map(t => [t, `ARCANOHINGESHEXES.Type.${t}`]))},
     onChange: () => redrawDoors()
   });
   game.settings.register(MOD, "lockedSoundForAll", {
-    name: "ARCANODOORS.Settings.lockedSoundForAll.name",
-    hint: "ARCANODOORS.Settings.lockedSoundForAll.hint",
+    name: "ARCANOHINGESHEXES.Settings.lockedSoundForAll.name",
+    hint: "ARCANOHINGESHEXES.Settings.lockedSoundForAll.hint",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "interactionReach", {
-    name: "ARCANODOORS.Settings.interactionReach.name",
-    hint: "ARCANODOORS.Settings.interactionReach.hint",
+    name: "ARCANOHINGESHEXES.Settings.interactionReach.name",
+    hint: "ARCANOHINGESHEXES.Settings.interactionReach.hint",
     scope: "world", config: true, type: Number, default: 5,
     range: {min: 0, max: 60, step: 5}
   });
   game.settings.register(MOD, "revealSecretOnOpen", {
-    name: "ARCANODOORS.Settings.revealSecretOnOpen.name",
-    hint: "ARCANODOORS.Settings.revealSecretOnOpen.hint",
+    name: "ARCANOHINGESHEXES.Settings.revealSecretOnOpen.name",
+    hint: "ARCANOHINGESHEXES.Settings.revealSecretOnOpen.hint",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "useAnimations", {
-    name: "ARCANODOORS.Settings.useAnimations.name",
-    hint: "ARCANODOORS.Settings.useAnimations.hint",
+    name: "ARCANOHINGESHEXES.Settings.useAnimations.name",
+    hint: "ARCANOHINGESHEXES.Settings.useAnimations.hint",
     scope: "world", config: true, type: Boolean, default: true
   });
 
@@ -1079,9 +1081,35 @@ Hooks.once("i18nInit", () => {
   loadModuleLanguage();
 });
 
+/** Copia para o ID atual o que foi salvo com o ID antigo. O dado antigo fica onde está. */
+async function migrateOldId() {
+  if ( !game.users.activeGM?.isSelf ) return;
+  const saved = game.settings.storage.get("world");
+  for ( const key of ["defaultType", "lockedSoundForAll", "interactionReach", "revealSecretOnOpen", "useAnimations"] ) {
+    const old = saved.find(s => s.key === `${OLD_ID}.${key}`);
+    if ( old && !saved.some(s => s.key === `${MOD}.${key}`) ) await game.settings.set(MOD, key, old.value);
+  }
+  let total = 0;
+  for ( const scene of game.scenes ) {
+    const updates = scene.walls.filter(w => w.flags[OLD_ID] && !w.flags[MOD])
+      .map(w => {
+        const data = foundry.utils.deepClone(w.flags[OLD_ID]);
+        if ( !data.broken ) delete data.broken; // "false" avisaria os outros módulos de um conserto que não houve
+        return {_id: w.id, flags: {[MOD]: data}};
+      });
+    if ( !updates.length ) continue;
+    await scene.updateEmbeddedDocuments("Wall", updates, {noHook: true});
+    total += updates.length;
+  }
+  if ( !total ) return;
+  console.log(`${MOD} | ${total} portas copiadas do ID antigo (${OLD_ID})`);
+  redrawDoors();
+}
+
 Hooks.once("ready", () => {
   game.socket.on(`module.${MOD}`, onSocket);
   game.modules.get(MOD).api = {TYPES, TRAP_EFFECTS, getType, getTrap, iconFor, triggerTrap, rollPeek};
+  migrateOldId().catch(err => console.error(`${MOD} |`, err));
 });
 
 Hooks.on("renderWallConfig", injectWallConfig);

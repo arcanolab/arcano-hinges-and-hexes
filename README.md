@@ -1,6 +1,6 @@
 # Arcano Hinges & Hexes
 
-*by [Arcano Lab](https://www.patreon.com/arcanolab) · Foundry VTT v14 · D&D 5e · English and [Português](#português)*
+*by [Arcano Lab](https://www.patreon.com/arcanolab) · [Discord](https://discord.gg/2GhCcaUPkn) · Foundry VTT v14 · D&D 5e · English and [Português](#português)*
 
 Every door gets its own icon, its own sound and, if you are feeling mean, its own trap.
 
@@ -62,7 +62,7 @@ The module follows Foundry's language. To pick English or Português yourself, u
 
 ## Help
 
-Found a bug? [Open an issue](https://github.com/arcanolab/arcano-hinges-and-hexes/issues) with your Foundry and D&D 5e versions.
+Found a bug? [Open an issue](https://github.com/arcanolab/arcano-hinges-and-hexes/issues) with your Foundry and D&D 5e versions, or ask on the [Arcano Lab Discord](https://discord.gg/2GhCcaUPkn).
 
 ---
 
@@ -120,7 +120,7 @@ O módulo segue o idioma do Foundry. Para escolher inglês ou português, use as
 
 ## Ajuda
 
-Achou um problema? [Abra uma issue](https://github.com/arcanolab/arcano-hinges-and-hexes/issues) com a versão do seu Foundry e do D&D 5e.
+Achou um problema? [Abra uma issue](https://github.com/arcanolab/arcano-hinges-and-hexes/issues) com a versão do seu Foundry e do D&D 5e, ou pergunte no [Discord da Arcano Lab](https://discord.gg/2GhCcaUPkn).
 
 ---
 

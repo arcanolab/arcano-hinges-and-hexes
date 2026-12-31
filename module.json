@@ -1,5 +1,5 @@
 {
-  "id": "arcano-doors",
+  "id": "arcano-hinges-hexes",
   "title": "Arcano Hinges & Hexes",
   "description": "26 door types with matching icons and sounds, breakable doors, automatic door traps (11 effects with damage, saves, conditions and animations), a Perception peek button, secret-door reveal and movement lock. English and Português (Brasil).",
   "version": "1.0.0",
@@ -17,7 +17,7 @@
     "scripts/main.mjs"
   ],
   "styles": [
-    "styles/arcano-doors.css"
+    "styles/arcano-hinges-hexes.css"
   ],
   "languages": [
     {
@@ -49,6 +49,13 @@
         "type": "module",
         "manifest": "https://github.com/arcanolab/arcano-hub/releases/latest/download/module.json",
         "reason": "Arcano Lab Hub: news, updates and the Arcano Lab button for all Arcano Lab modules"
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "arcano-doors",
+        "type": "module",
+        "reason": "Old ID of this same module"
       }
     ],
     "recommends": [

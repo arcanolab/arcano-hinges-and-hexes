@@ -15,3 +15,4 @@ First release of **Arcano Hinges & Hexes**, in English and Português (Brasil).
 - Apply a type and the Peek button to several doors at once.
 - Requires the free Arcano Lab Hub, which Foundry offers to install along with it.
 - Free for personal use.
+- Module ID: `arcano-hinges-hexes`. Early copies used `arcano-doors`: install this one, enable it, and your doors and settings are copied over when the world loads.

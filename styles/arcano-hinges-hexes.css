@@ -1,28 +1,28 @@
 /* Arcano Hinges & Hexes (Arcano Lab) — estilos da configuração da porta e da assinatura */
-.arcano-doors {
+.arcano-hinges-hexes {
   --hnh-purple: #7b55d6;
   --hnh-gold: #d9b45a;
   --hnh-tile-bg: #1d1a24;
 }
 
-.arcano-doors legend {
+.arcano-hinges-hexes legend {
   color: var(--hnh-gold);
 }
 
-.arcano-doors .hnh-current {
+.arcano-hinges-hexes .hnh-current {
   margin-left: 0.5em;
   font-weight: 400;
   color: var(--hnh-gold);
 }
 
-.arcano-doors .hnh-grid {
+.arcano-hinges-hexes .hnh-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 6px;
   margin: 4px 0;
 }
 
-.arcano-doors .hnh-tile {
+.arcano-hinges-hexes .hnh-tile {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,67 +36,67 @@
   cursor: pointer;
 }
 
-.arcano-doors .hnh-tile img {
+.arcano-hinges-hexes .hnh-tile img {
   width: 34px;
   height: 34px;
   border: none;
   object-fit: contain;
 }
 
-.arcano-doors .hnh-tile .hnh-none {
+.arcano-hinges-hexes .hnh-tile .hnh-none {
   color: #bbb;
   font-size: 18px;
 }
 
-.arcano-doors .hnh-tile:hover {
+.arcano-hinges-hexes .hnh-tile:hover {
   border-color: var(--hnh-gold);
 }
 
-.arcano-doors .hnh-tile.active {
+.arcano-hinges-hexes .hnh-tile.active {
   border-color: var(--hnh-purple);
   box-shadow: 0 0 0 2px rgba(123, 85, 214, 0.35);
 }
 
-.arcano-doors .hnh-apply {
+.arcano-hinges-hexes .hnh-apply {
   height: auto;
   padding: 6px 10px;
   line-height: 1.25;
   width: 100%;
 }
 
-.arcano-doors .hnh-trap {
+.arcano-hinges-hexes .hnh-trap {
   margin: 6px 0;
   padding: 6px 8px;
   border: 1px solid rgba(184, 50, 42, 0.45);
   border-radius: 6px;
 }
-.arcano-doors .form-group > label {
+.arcano-hinges-hexes .form-group > label {
   line-height: 1.3;
 }
-.arcano-doors .hnh-trap-body .form-group {
+.arcano-hinges-hexes .hnh-trap-body .form-group {
   margin: 5px 0;
 }
-.arcano-doors .hnh-trap-body .form-fields {
+.arcano-hinges-hexes .hnh-trap-body .form-fields {
   justify-content: flex-start;
 }
-.arcano-doors .hnh-trap-body .form-fields select {
+.arcano-hinges-hexes .hnh-trap-body .form-fields select {
   flex: 1 1 0;
   min-width: 0;
 }
-.arcano-doors .hnh-trap-body .form-fields > span {
+.arcano-hinges-hexes .hnh-trap-body .form-fields > span {
   flex: 0 0 auto;
 }
-.arcano-doors .hnh-trap-body .form-fields input[type="number"] {
+.arcano-hinges-hexes .hnh-trap-body .form-fields input[type="number"] {
   flex: 0 0 3.6em;
   width: 3.6em;
   max-width: 3.6em;
 }
-.arcano-doors .hnh-trap-body .form-fields input[type="text"] {
+.arcano-hinges-hexes .hnh-trap-body .form-fields input[type="text"] {
   max-width: 7em;
 }
 
 /* Assinatura Arcano Lab + link do Patreon */
-.arcano-doors .hnh-signature {
+.arcano-hinges-hexes .hnh-signature {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -107,37 +107,37 @@
   border-radius: 6px;
   background: linear-gradient(135deg, rgba(123, 85, 214, 0.18), rgba(21, 16, 33, 0.35));
 }
-.arcano-doors .hnh-sig-brand {
+.arcano-hinges-hexes .hnh-sig-brand {
   display: flex;
   align-items: center;
   gap: 8px;
   line-height: 1.15;
 }
-.arcano-doors .hnh-sig-brand > img {
+.arcano-hinges-hexes .hnh-sig-brand > img {
   width: 36px;
   height: 36px;
   flex: none;
   border: none;
 }
-.arcano-doors .hnh-sig-brand strong {
+.arcano-hinges-hexes .hnh-sig-brand strong {
   display: block;
   color: var(--hnh-gold);
   letter-spacing: 0.04em;
 }
-.arcano-doors .hnh-sig-brand span {
+.arcano-hinges-hexes .hnh-sig-brand span {
   display: block;
   font-size: 11px;
   opacity: 0.85;
 }
-.arcano-doors .hnh-sig-brand em {
+.arcano-hinges-hexes .hnh-sig-brand em {
   display: block;
   font-size: 11px;
   opacity: 0.7;
 }
-.arcano-doors.hnh-settings-sig {
+.arcano-hinges-hexes.hnh-settings-sig {
   margin-top: 12px;
 }
-.arcano-doors .hnh-sig-patreon {
+.arcano-hinges-hexes .hnh-sig-patreon {
   flex: none;
   padding: 5px 10px;
   border-radius: 4px;
@@ -147,7 +147,7 @@
   white-space: nowrap;
   text-decoration: none;
 }
-.arcano-doors .hnh-sig-patreon:hover {
+.arcano-hinges-hexes .hnh-sig-patreon:hover {
   background: #8f6ae6;
   color: #fff;
   text-shadow: none;
