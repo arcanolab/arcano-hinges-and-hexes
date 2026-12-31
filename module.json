@@ -43,6 +43,14 @@
         }
       }
     ],
+    "requires": [
+      {
+        "id": "arcano-hub",
+        "type": "module",
+        "manifest": "https://github.com/arcanolab/arcano-hub/releases/latest/download/module.json",
+        "reason": "Arcano Lab Hub: news, updates and the Arcano Lab button for all Arcano Lab modules"
+      }
+    ],
     "recommends": [
       {
         "id": "sequencer",

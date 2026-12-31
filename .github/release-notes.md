@@ -12,6 +12,8 @@ First release of **Arcano Hinges & Hexes** for Foundry VTT v14 and D&D 5e, in En
 https://github.com/arcanolab/arcano-hinges-and-hexes/releases/latest/download/module.json
 ```
 
+Foundry also offers to install the free [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub), which this module needs.
+
 ---
 
 Primeira versão do **Arcano Hinges & Hexes** para o Foundry VTT v14 e D&D 5e, em inglês e português.
@@ -22,4 +24,4 @@ Primeira versão do **Arcano Hinges & Hexes** para o Foundry VTT v14 e D&D 5e, e
 - Espiar pela porta fechada com um teste de Percepção
 - Portas secretas e alcance para os jogadores
 
-**Instalação:** cole o link acima em Módulos → Instalar Módulo → URL do Manifesto.
+**Instalação:** cole o link acima em Módulos → Instalar Módulo → URL do Manifesto. O Foundry também oferece instalar o [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub), grátis, que este módulo precisa.

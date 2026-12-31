@@ -14,7 +14,7 @@ In Foundry, open **Add-on Modules → Install Module** and paste this link into 
 https://github.com/arcanolab/arcano-hinges-and-hexes/releases/latest/download/module.json
 ```
 
-Enable the module in your world, then double-click any door with the Walls tool. The door options are inside the wall window.
+Foundry also offers to install the free [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub), which this module needs. Say yes, enable both in your world, then double-click any door with the Walls tool. The door options are inside the wall window.
 
 ## What it does
 
@@ -55,6 +55,7 @@ You can also select several doors and apply the same type and Peek button to all
 
 - Foundry VTT v14
 - D&D 5e system 5.3 or newer
+- [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub), free: news, updates and the Arcano Lab button
 - Optional, for the trap animations: [Sequencer](https://foundryvtt.com/packages/sequencer) and [JB2A](https://foundryvtt.com/packages/JB2A_DnD5e) (the free version is enough). Without them, traps still roll, apply damage and play their sounds.
 
 The module follows Foundry's language. To pick English or Português yourself, use the module settings.
@@ -77,7 +78,7 @@ No Foundry, abra **Módulos → Instalar Módulo** e cole este link em **URL do 
 https://github.com/arcanolab/arcano-hinges-and-hexes/releases/latest/download/module.json
 ```
 
-Ative o módulo no seu mundo e dê dois cliques em qualquer porta com a ferramenta de Paredes. As opções ficam dentro da janela da parede.
+O Foundry também oferece instalar o [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub), grátis, que este módulo precisa. Aceite, ative os dois no seu mundo e dê dois cliques em qualquer porta com a ferramenta de Paredes. As opções ficam dentro da janela da parede.
 
 ## O que ele faz
 
@@ -112,6 +113,7 @@ Também dá para selecionar várias portas e aplicar o mesmo tipo e o botão de 
 
 - Foundry VTT v14
 - Sistema D&D 5e 5.3 ou mais novo
+- [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub), grátis: novidades, atualizações e o botão do Arcano Lab
 - Opcional, para as animações das armadilhas: [Sequencer](https://foundryvtt.com/packages/sequencer) e [JB2A](https://foundryvtt.com/packages/JB2A_DnD5e) (a versão grátis basta). Sem eles, a armadilha rola, aplica o dano e toca o som do mesmo jeito.
 
 O módulo segue o idioma do Foundry. Para escolher inglês ou português, use as configurações do módulo.
@@ -122,4 +124,4 @@ Achou um problema? [Abra uma issue](https://github.com/arcanolab/arcano-hinges-a
 
 ---
 
-© Arcano Lab, see [LICENSE](LICENSE). Sounds are CC0, see [sounds/CREDITS.md](sounds/CREDITS.md). Tokens in the screenshots come from the D&D 5e system for Foundry; trap animations by JB2A.
+© Arcano Lab. Free for personal use, see [LICENSE](LICENSE). Sounds are CC0, see [sounds/CREDITS.md](sounds/CREDITS.md). Tokens in the screenshots come from the D&D 5e system for Foundry; trap animations by JB2A.

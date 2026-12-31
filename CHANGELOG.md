@@ -13,3 +13,5 @@ First release of **Arcano Hinges & Hexes**, in English and Português (Brasil).
 - Secret doors that become normal doors once opened.
 - Door reach for players: 5 ft by default, adjustable per door.
 - Apply a type and the Peek button to several doors at once.
+- Requires the free Arcano Lab Hub, which Foundry offers to install along with it.
+- Free for personal use.
