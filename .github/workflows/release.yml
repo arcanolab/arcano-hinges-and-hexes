@@ -1,0 +1,36 @@
+# Publica o zip e o module.json quando você cria uma release (tag vX.Y.Z)
+# no GitHub — pela página Releases → Draft a new release, ou com git push --tags.
+name: Release
+on:
+  release:
+    types: [published]
+  push:
+    tags: ["v*"]
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versão e links do manifest
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          jq --arg v "$V" --arg repo "$GITHUB_REPOSITORY" '
+            .version = $v
+            | .url = "https://github.com/\($repo)"
+            | .manifest = "https://github.com/\($repo)/releases/latest/download/module.json"
+            | .download = "https://github.com/\($repo)/releases/download/v\($v)/arcano-hinges-and-hexes.zip"
+          ' module.json > m.json && mv m.json module.json
+      - name: Empacotar
+        run: zip -r arcano-hinges-and-hexes.zip module.json scripts styles lang icons sounds assets LICENSE README.md CHANGELOG.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
+            module.json
+            arcano-hinges-and-hexes.zip
+          body_path: .github/release-notes.md
